@@ -1,6 +1,7 @@
 // Cover Page and Sidebar Functionality
 let hasScrolled = false;
 let sidebarVisible = false;
+let isNavigating = false;
 
 // Initialize cover page
 document.addEventListener('DOMContentLoaded', function() {
@@ -18,10 +19,10 @@ document.addEventListener('DOMContentLoaded', function() {
     mainContent.classList.remove('shifted');
     
     // Check if user has already scrolled (for page refresh)
-    if (window.scrollY > 50) {
+    if (window.scrollY > 100) {
         hasScrolled = true;
         sidebarVisible = true;
-        coverPage.style.display = 'none';
+        coverPage.classList.add('scrolled');
         sidebarNav.classList.add('visible');
         mainContent.classList.add('shifted');
     }
@@ -44,11 +45,6 @@ function scrollToContent() {
         sidebarVisible = true;
     }, 400);
     
-    // Hide cover page completely after animation
-    setTimeout(() => {
-        coverPage.style.display = 'none';
-    }, 800);
-    
     // Smooth scroll to main content
     setTimeout(() => {
         document.getElementById('home').scrollIntoView({
@@ -70,21 +66,42 @@ function scrollToContact() {
 
 // Scroll detection for automatic cover page transition
 window.addEventListener('scroll', () => {
-    if (!hasScrolled && window.scrollY > 50) {
-        const coverPage = document.getElementById('cover-page');
-        const sidebarNav = document.getElementById('sidebar-nav');
-        const mainContent = document.getElementById('main-content');
-        
-        coverPage.classList.add('scrolled');
-        sidebarNav.classList.add('visible');
-        mainContent.classList.add('shifted');
-        hasScrolled = true;
-        sidebarVisible = true;
-        
-        // Hide cover page completely after animation
-        setTimeout(() => {
-            coverPage.style.display = 'none';
-        }, 800);
+    // Don't trigger cover page changes during navigation
+    if (isNavigating) return;
+    
+    const coverPage = document.getElementById('cover-page');
+    const sidebarNav = document.getElementById('sidebar-nav');
+    const mainContent = document.getElementById('main-content');
+    
+    if (window.scrollY > 100) {
+        // Scrolled down - hide cover page
+        if (!hasScrolled) {
+            coverPage.classList.add('scrolled');
+            sidebarNav.classList.add('visible');
+            mainContent.classList.add('shifted');
+            hasScrolled = true;
+            sidebarVisible = true;
+        }
+    } else if (window.scrollY <= 10) {
+        // Scrolled back to very top - show cover page
+        if (hasScrolled) {
+            // Reset cover page to original state
+            coverPage.classList.remove('scrolled');
+            sidebarNav.classList.remove('visible');
+            mainContent.classList.remove('shifted');
+            hasScrolled = false;
+            sidebarVisible = false;
+            
+            // Ensure proper display after transition
+            setTimeout(() => {
+                if (window.scrollY <= 10) {
+                    coverPage.style.display = 'flex';
+                    coverPage.style.visibility = 'visible';
+                    // Force main content to stay unshifted
+                    mainContent.classList.remove('shifted');
+                }
+            }, 800);
+        }
     }
 });
 
@@ -92,6 +109,9 @@ window.addEventListener('scroll', () => {
 document.querySelectorAll('.sidebar-link').forEach(link => {
     link.addEventListener('click', function(e) {
         e.preventDefault();
+        
+        // Set navigation flag to prevent cover page from showing
+        isNavigating = true;
         
         // Remove active class from all links
         document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
@@ -104,11 +124,24 @@ document.querySelectorAll('.sidebar-link').forEach(link => {
         const targetSection = document.querySelector(targetId);
         
         if (targetSection) {
-            targetSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+            // For home link, scroll to a position that shows home section, not cover page
+            if (targetId === '#home') {
+                window.scrollTo({
+                    top: 200, // Scroll to show home section, not cover page
+                    behavior: 'smooth'
+                });
+            } else {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
         }
+        
+        // Reset navigation flag after scrolling completes
+        setTimeout(() => {
+            isNavigating = false;
+        }, 1000);
     });
 });
 

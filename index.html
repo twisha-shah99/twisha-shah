@@ -9,97 +9,61 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <!-- Cover Page (Hydejack Style) -->
-    <div id="cover-page" class="cover-page">
-        <div class="cover-content">
-            <div class="cover-text">
-                <h1 class="cover-title">
-                    <span class="cover-name">Twisha Shah</span>
-                    <span class="cover-subtitle">Computer Science Graduate Student</span>
-                </h1>
-                <p class="cover-description">
-                    Currently pursuing my Master's in Computer Science at Georgia Tech, specializing in Machine Learning. This summer, I interned at Qualcomm building Agentic AI pipelines, and prior to that, I spent two years at JP Morgan as an SDE. I'm passionate about Large Language Models, Agentic workflows, and building intelligent AI systems that solve real problems. Always excited to learn, collaborate, and create impactful solutions.
-                </p>
-                <div class="cover-buttons">
-                    <button class="cover-btn primary" onclick="scrollToContent()">
-                        <span>Enter Site</span>
-                        <i class="fas fa-arrow-down"></i>
-                    </button>
-                    <button class="cover-btn secondary" onclick="scrollToContact()">
-                        <span>Get In Touch</span>
-                        <i class="fas fa-envelope"></i>
-                    </button>
-                </div>
+    <!-- Top Navigation -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <span class="nav-name">Twisha Shah</span>
             </div>
-            <div class="cover-visual">
-                <div class="cover-avatar">
-                    <img src="Profile.jpeg" alt="Twisha Shah" class="profile-image">
-                </div>
-                <div class="cover-decoration">
-                    <div class="floating-element" style="--delay: 0s">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <div class="floating-element" style="--delay: 1s">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <div class="floating-element" style="--delay: 2s">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                </div>
+            <nav class="nav-center">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#achievements" class="nav-link">Achievements</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-right">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
         </div>
-        <div class="cover-background">
-            <div class="bg-pattern"></div>
-            <div class="bg-gradient"></div>
-        </div>
-    </div>
-
-    <!-- Sidebar Navigation (appears after scroll) -->
-    <nav id="sidebar-nav" class="sidebar-nav">
-                    <div class="sidebar-header">
-                <div class="sidebar-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h3 class="sidebar-name">Twisha Shah</h3>
-                <p class="sidebar-title">Computer Science Graduate Student</p>
-            </div>
-        <ul class="sidebar-menu">
-            <li><a href="#home" class="sidebar-link active">Home</a></li>
-            <li><a href="#about" class="sidebar-link">About</a></li>
-            <li><a href="#education" class="sidebar-link">Education</a></li>
-            <li><a href="#experience" class="sidebar-link">Experience</a></li>
-            <li><a href="#projects" class="sidebar-link">Projects</a></li>
-            <li><a href="#skills" class="sidebar-link">Skills</a></li>
-            <li><a href="#achievements" class="sidebar-link">Achievements</a></li>
-            <li><a href="#contact" class="sidebar-link">Contact</a></li>
-        </ul>
-        <div class="sidebar-footer">
-            <div class="social-links">
-                <a href="https://github.com/twisha-shah99" class="social-link"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/shahtwisha" class="social-link"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:twishas76@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-    </nav>
+    </header>
 
     <!-- Main Content -->
     <main id="main-content" class="main-content">
 
 
-        <!-- Hero Section -->
+        <!-- Hero Section (acts as Home page, using former cover styling) -->
         <section id="home" class="hero">
             <div class="hero-container">
                 <div class="hero-content">
-                                    <h1 class="hero-title">
+                <h1 class="hero-title">
                     Hi, I'm <span class="highlight">Twisha Shah</span>
                 </h1>
                 <p class="hero-subtitle">MS Computer Science Student | Agentic AI & LLM Specialist</p>
+                <p class="hero-roles">
+                    <span class="hero-roles-label">I build</span>
+                    <span id="hero-roles-text" class="hero-roles-text"></span>
+                    <span class="hero-roles-caret">|</span>
+                </p>
                 <p class="hero-description">
                     Currently pursuing my Master's in Computer Science at Georgia Tech, specializing in Machine Learning. This summer, I interned at Qualcomm building Agentic AI pipelines, and prior to that, I spent two years at JP Morgan as an SDE. I'm passionate about Large Language Models, Agentic workflows, and building intelligent AI systems that solve real problems. Always excited to learn, collaborate, and create impactful solutions.
                 </p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">View My Work</a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                <div class="hero-social">
+                    <a href="https://github.com/twisha-shah99" class="hero-social-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/shahtwisha" class="hero-social-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+                <div class="hero-buttons">
+                        <a href="#experience" class="btn btn-primary">My Journey</a>
                     </div>
                 </div>
                 <div class="hero-image">
@@ -109,46 +73,8 @@
                         </div>
                         <div class="profile-info">
                             <h3>Twisha Shah</h3>
-                            <p>Computer Science Graduate Student</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="container">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>
-                            I'm a Master's student in Computer Science at Georgia Tech, focusing on Machine Learning and interested in the intersection of Large Language Models and systems. I'm a quick learner who loves solving tough problems and building AI tools that connect research with real-world use. With experience in backend development and cloud tech from my time at JP Morgan, I enjoy working on projects where I can combine these skills. I'm especially passionate about natural language processing, generative AI, and applying LLMs to build intelligent applications.
-                        </p>
-                        <p>
-                            I'm also deeply passionate about hackathons and enjoy collaborating to create impactful solutions in fast-paced environments.
-                        </p>
-                        <p>
-                            In a world of ever-evolving AI, I'm just a human trying to learn, grow, and make each day better than the last-preferably with coffee in hand :))
-                        </p>
-                        <div class="about-stats">
-                            <div class="stat">
-                                <h3>4.0</h3>
-                                <p>GPA at Georgia Tech</p>
-                            </div>
-                            <div class="stat">
-                                <h3>3+</h3>
-                                <p>Years Experience</p>
-                            </div>
-                            <div class="stat">
-                                <h3>9.71/10</h3>
-                                <p>Undergraduate GPA</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="about-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-code"></i>
+                            <p>Software Engineer.</p>
+                            <p><i>Curious generalist. Focused builder.</i></p>
                         </div>
                     </div>
                 </div>
@@ -161,6 +87,11 @@
                 <h2 class="section-title">Education</h2>
                 <div class="education-timeline">
                     <div class="education-item">
+                        <div class="education-meta">
+                            <span class="education-date">Aug 2024 – May 2026</span>
+                            <span class="education-location">Atlanta, GA</span>
+                        </div>
+                        <div class="education-content">
                         <div class="education-header">
                             <div class="education-institution">
                                 <div class="institution-logo">
@@ -171,19 +102,26 @@
                                     <h4>Georgia Institute of Technology</h4>
                                 </div>
                             </div>
-                            <div class="education-period">
-                                <span>Aug 2024 – May 2026</span>
-                                <span>Atlanta, GA</span>
-                            </div>
                         </div>
                         <div class="education-details">
-                            <p><strong>GPA:</strong> 4.0/4.0</p>
-                            <p><strong>Focus:</strong> Machine Learning</p>
+                            <p><span class="education-gpa-badge"><strong>GPA:</strong> 4.0/4.0</span></p>
+                            <div class="education-roles">
+                                <span class="education-role-badge">Graduate Teaching Assistant – Cloud Computing (Spring 2025)</span>
+                                <span class="education-role-badge">Graduate Teaching Assistant – Conversational AI (LLMs) (Fall 2025)</span>
+                                <span class="education-role-badge">Graduate Research Assistant – Center for AI In Business (Spring 2026)</span>
+                            </div>
+                            <p><strong>Focus:</strong> Machine Learning and Systems</p>
                             <p><strong>Relevant Coursework:</strong> Machine Learning, Conversational AI, Systems for ML, GPU Programming, Hardware Software Co-design for ML, Computer Vision, Data Analytics</p>
+                        </div>
                         </div>
                     </div>
 
                     <div class="education-item">
+                        <div class="education-meta">
+                            <span class="education-date">Aug 2018 – May 2022</span>
+                            <span class="education-location">Mumbai, India</span>
+                        </div>
+                        <div class="education-content">
                         <div class="education-header">
                             <div class="education-institution">
                                 <div class="institution-logo">
@@ -194,15 +132,12 @@
                                     <h4>VJTI, Mumbai</h4>
                                 </div>
                             </div>
-                            <div class="education-period">
-                                <span>Aug 2018 – May 2022</span>
-                                <span>Mumbai, India</span>
-                            </div>
                         </div>
                         <div class="education-details">
-                            <p><strong>GPA:</strong> 9.71/10</p>
-                            <p><strong>Focus:</strong> Electronics Engineering, Software Development</p>
-                            <p><strong>Relevant Coursework:</strong> Data Structures, Algorithms, Database Systems, Software Engineering, Computer Networks</p>
+                            <p><span class="education-gpa-badge"><strong>GPA:</strong> 9.71/10</span></p>
+                            <p><strong>Focus:</strong> Computer Engineering</p>
+                            <p><strong>Relevant Coursework:</strong> Data Structures, Algorithms, Database Systems, Software Engineering, Computer Networks, Embedded Systems, NLP, Data Science, Image Processing</p>
+                        </div>
                         </div>
                     </div>
                 </div>
@@ -215,6 +150,11 @@
                 <h2 class="section-title">Experience</h2>
                 <div class="experience-timeline">
                     <div class="experience-item">
+                        <div class="experience-meta">
+                            <span class="experience-date">Aug 2025 – Present</span>
+                            <span class="experience-location">Atlanta, GA</span>
+                        </div>
+                        <div class="experience-content">
                         <div class="experience-header">
                             <div class="experience-company">
                                 <div class="company-logo">
@@ -224,10 +164,6 @@
                                     <h3>Research Intern</h3>
                                     <h4>Madabhushi Lab, Emory University</h4>
                                 </div>
-                            </div>
-                            <div class="experience-period">
-                                <span>Aug 2025 – Present</span>
-                                <span>Atlanta, GA</span>
                             </div>
                         </div>
                         <div class="experience-tech">
@@ -244,9 +180,10 @@
                                 <li>Developing autonomous agents and a collaboration framework to <strong>ingest and preprocess histopathology images and clinical metadata</strong> from multi-institutional cohorts for downstream AI analysis.</li>
                             </ul>
                         </div>
+                        </div>
                     </div>
 
-                    <div class="experience-item">
+                    <!-- <div class="experience-item">
                         <div class="experience-header">
                             <div class="experience-company">
                                 <div class="company-logo">
@@ -275,9 +212,14 @@
                                 <li>Providing guidance on conversational AI projects, grading assignments, and facilitating student understanding of modern chatbot and dialogue system architectures.</li>
                             </ul>
                         </div>
-                    </div>
+                    </div> -->
 
                     <div class="experience-item">
+                        <div class="experience-meta">
+                            <span class="experience-date">May 2025 – Aug 2025</span>
+                            <span class="experience-location">San Diego, CA</span>
+                        </div>
+                        <div class="experience-content">
                         <div class="experience-header">
                             <div class="experience-company">
                                 <div class="company-logo">
@@ -287,10 +229,6 @@
                                     <h3>Applied ML/GenAI Intern</h3>
                                     <h4>Qualcomm</h4>
                                 </div>
-                            </div>
-                            <div class="experience-period">
-                                <span>May 2025 – Aug 2025</span>
-                                <span>San Diego, CA</span>
                             </div>
                         </div>
                         <div class="experience-tech">
@@ -311,9 +249,10 @@
                                 <li>Developed a two-layer MCP client-server framework with an intelligent Orchestrator for query parsing, permission control, and dynamic routing - achieving <strong>30% faster</strong> chip design life-cycles.</li>
                             </ul>
                         </div>
+                        </div>
                     </div>
 
-                    <div class="experience-item">
+                    <!-- <div class="experience-item">
                         <div class="experience-header">
                             <div class="experience-company">
                                 <div class="company-logo">
@@ -346,9 +285,14 @@
                                 <li>Designed <strong>CloudFormation IaC scripts</strong> to provision and manage AWS resources, automating the setup and deployment of S3 buckets, EC2 instances, VPC configurations, etc for <strong>over 50 students</strong> and improving lab reliability.</li>
                             </ul>
                         </div>
-                    </div>
+                    </div> -->
 
                     <div class="experience-item">
+                        <div class="experience-meta">
+                            <span class="experience-date">July 2022 – July 2024</span>
+                            <span class="experience-location">Mumbai, India</span>
+                        </div>
+                        <div class="experience-content">
                         <div class="experience-header">
                             <div class="experience-company">
                                 <div class="company-logo">
@@ -358,10 +302,6 @@
                                     <h3>Software Developer I</h3>
                                     <h4>JP Morgan Chase & Co.</h4>
                                 </div>
-                            </div>
-                            <div class="experience-period">
-                                <span>July 2022 – July 2024</span>
-                                <span>Mumbai, India</span>
                             </div>
                         </div>
                         <div class="experience-tech">
@@ -386,9 +326,15 @@
                                 <li>Developed <strong>Python script</strong> to automate DDL with Liquibase generation <strong>saving 4 weeks of manual effort</strong>.</li>
                             </ul>
                         </div>
+                        </div>
                     </div>
 
                     <div class="experience-item">
+                        <div class="experience-meta">
+                            <span class="experience-date">May 2021 – July 2021</span>
+                            <span class="experience-location">Mumbai, India</span>
+                        </div>
+                        <div class="experience-content">
                         <div class="experience-header">
                             <div class="experience-company">
                                 <div class="company-logo">
@@ -398,10 +344,6 @@
                                     <h3>Data Science Intern</h3>
                                     <h4>Fractal Analytics</h4>
                                 </div>
-                            </div>
-                            <div class="experience-period">
-                                <span>May 2021 – July 2021</span>
-                                <span>Mumbai, India</span>
                             </div>
                         </div>
                         <div class="experience-tech">
@@ -421,6 +363,7 @@
                                 <li><strong>Increased cumulative reward by 30%</strong> compared to A/B testing.</li>
                                 <li>Constructed a <strong>simulation model</strong> to generate synthetic data, accurately mimicking real-life web traffic scenarios.</li>
                             </ul>
+                        </div>
                         </div>
                     </div>
                 </div>
@@ -640,10 +583,9 @@
         <!-- Contact Section -->
         <section id="contact" class="contact">
             <div class="container">
-                <h2 class="section-title">Connect</h2>
+                <h2 class="section-title">Let's Connect!</h2>
                 <div class="contact-content">
                     <div class="contact-info">
-                        <h3>Let's Connect!</h3>
                         <p>I'm always excited about new opportunities in <span class="highlight">Agentic AI</span>, <span class="highlight">Multi-modal AI</span>, <span class="highlight">LLMs</span>, and <span class="highlight">AI systems in the cloud</span>. I love hackathons and building innovative AI projects. Feel free to reach out if you want to collaborate, discuss research, <strong>hire me</strong>, or just say hello!</p>
                         <div class="contact-methods">
                             <div class="contact-method">
@@ -666,32 +608,37 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <div class="container">
-                <div class="footer-content">
-                                    <div class="footer-section">
-                    <h3>Twisha Shah</h3>
-                    <p>MS Computer Science Student at Georgia Tech</p>
+            <div class="footer-inner">
+                <div class="footer-top">
+                    <div class="footer-left">
+                        <h3 class="footer-name">Twisha Shah</h3>
+                        <p class="footer-title">MS CS @ Georgia Tech · AI & Systems Engineer</p>
+                        <div class="footer-icons">
+                            <a href="mailto:twishas76@gmail.com" aria-label="Email" class="footer-icon-link">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/shahtwisha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-icon-link">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/twisha-shah99" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="footer-icon-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer-right">
+                        <nav class="footer-nav">
+                            <a href="#education" class="footer-nav-link">Education</a>
+                            <a href="#experience" class="footer-nav-link">Experience</a>
+                            <a href="#projects" class="footer-nav-link">Projects</a>
+                            <a href="#skills" class="footer-nav-link">Skills</a>
+                            <a href="#contact" class="footer-nav-link">Contact</a>
+                        </nav>
+                    </div>
                 </div>
-                    <div class="footer-section">
-                        <h4>Quick Links</h4>
-                        <ul>
-                            <li><a href="#home">Home</a></li>
-                            <li><a href="#about">About</a></li>
-                            <li><a href="#projects">Projects</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Connect</h4>
-                                            <div class="social-links">
-                        <a href="https://github.com/twisha-shah99"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com/in/shahtwisha"><i class="fab fa-linkedin"></i></a>
-                        <a href="mailto:twishas76@gmail.com"><i class="fas fa-envelope"></i></a>
-                    </div>
-                    </div>
-                </div>
+
                 <div class="footer-bottom">
-                    <p>&copy; 2025 Twisha. All rights reserved.</p>
+                    <p class="footer-copy">&copy; 2025 Twisha Shah. All rights reserved.</p>
                 </div>
             </div>
         </footer>

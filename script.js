@@ -2,12 +2,14 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
+    if (!body) return;
     const themeToggle = document.getElementById('theme-toggle');
     const navLinks = document.querySelectorAll('.nav-link');
     const rolesTarget = document.getElementById('hero-roles-text');
 
     // Helper to set theme
     const applyTheme = (theme) => {
+        if (!body) return;
         if (theme === 'dark') {
             body.classList.add('dark');
             if (themeToggle) {
@@ -151,23 +153,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Project card hover effect (slight scale)
     document.querySelectorAll('.project-card').forEach(card => {
+        if (!card) return;
         card.addEventListener('mouseenter', function () {
-            this.style.transform = 'translateY(-10px) scale(1.02)';
+            if (this && this.style) this.style.transform = 'translateY(-10px) scale(1.02)';
         });
 
         card.addEventListener('mouseleave', function () {
-            this.style.transform = 'translateY(0) scale(1)';
+            if (this && this.style) this.style.transform = 'translateY(0) scale(1)';
         });
     });
 
     // Parallax effect for hero section
     window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
         const hero = document.querySelector('.hero');
-        if (hero) {
-            const rate = scrolled * -0.3;
-            hero.style.transform = `translateY(${rate}px)`;
-        }
+        if (!hero || !hero.style) return;
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * -0.3;
+        hero.style.transform = `translateY(${rate}px)`;
     });
 
     // Active navigation link highlighting
